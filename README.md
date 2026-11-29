@@ -18,8 +18,10 @@ sayfasındadır. Python ya da başka bir şey kurmanız gerekmez.
 
 | Paket | Açıklama |
 |---|---|
-| `AselGateEkran-windows.zip` | Windows için hazır program |
-| `aselgate-ekran-linux.zip` | Linux kurulum paketi (32 bit, antiX/Debian/Ubuntu) |
+| `AselGateEkran-Kurulum-1.1.0.exe` | **Windows kurulum programı** (64 bit, önerilen) |
+| `AselGateEkran-windows.zip` | Windows, kurulumsuz (zip'i açıp çalıştırın) |
+| `aselgate-ekran_1.1.0_i386.deb` | **Linux kurulum paketi** (Debian/Ubuntu/antiX, x86, 32 bit) |
+| `aselgate-ekran-linux.zip` | Linux, diğer dağıtımlar (`install.sh` ile) |
 | `SHA256SUMS.txt` | Paketlerin doğrulama özetleri |
 
 ## Lisans (açık kaynak değildir)
@@ -93,15 +95,34 @@ Yeni deprem geldiğinde "YENİ" etiketi çıkar.
 
 ## Kurulum
 
-### Windows
-1. `AselGateEkran-windows.zip` dosyasını açın.
-2. `AselGateEkran.exe` dosyasına çift tıklayın.
-3. Program tam ekran açılır. Ayarlardan "tam ekran" kapatılabilir.
+### Windows 10/11 (64 bit): kurulum programı
+1. [Sürümler](https://github.com/mozbey/AselGateEkran/releases/latest) sayfasından `AselGateEkran-Kurulum-1.1.0.exe` dosyasını indirin.
+2. Çift tıklayın, dili seçin, lisansı kabul edin ve **Kur**'a basın. Yönetici hakkı gerekmez
+   (kullanıcı klasörüne kurulur); isterseniz tüm kullanıcılar için kurmayı seçebilirsiniz.
+3. Masaüstü kısayolu ve "Windows açılışında başlat" seçenekleri kurulum sırasında sorulur.
+4. Kaldırmak için: Ayarlar → Uygulamalar → **AselGate Ekran** → Kaldır (ayarlarınız silinmez).
+
+Windows "bilinmeyen yayıncı" (SmartScreen) uyarısı gösterirse **Ek bilgi → Yine de çalıştır**'ı seçin;
+program imzasızdır. Kurulumsuz kullanım için `AselGateEkran-windows.zip` dosyasını açıp
+`AselGateEkran.exe`'yi çalıştırmak da yeter.
 
 Windows'ta Linux'a özgü özellikler (xrandr, dokunmatik kalibrasyon, `/dev` altındaki GPS) çalışmaz,
 bu özellikler devre dışı kalır. Diğer özellikler çalışır.
 
-### Linux (antiX, Debian, Ubuntu vb.)
+### Linux, Debian / Ubuntu / antiX: `.deb` paketi
+Program x86 işlemciler için 32 bit (i386) derlenmiştir (Raspberry Pi gibi ARM kartlarda çalışmaz).
+
+    wget https://github.com/mozbey/AselGateEkran/releases/download/v1.1.0/aselgate-ekran_1.1.0_i386.deb
+    sudo apt install ./aselgate-ekran_1.1.0_i386.deb
+
+64 bit sistemlerde (çoğu bilgisayar) önce 32 bit desteğini açın:
+
+    sudo dpkg --add-architecture i386 && sudo apt update
+
+Sonra başlatın: uygulama menüsünde **AselGate Ekran** ya da terminalde `aselgate-ekran`.
+Kaldırmak için: `sudo apt remove aselgate-ekran`.
+
+### Linux, diğer dağıtımlar: zip paketi (kök yetkisi gerekmez)
 1. `aselgate-ekran-linux.zip` dosyasını açın ve klasöre girin.
 2. Kurun: `sh install.sh` (oturum açılışında otomatik başlatmak için `sh install.sh --autostart`)
 3. Başlatın: `aselgate-ekran` ya da uygulama menüsünde "AselGate Ekran".
