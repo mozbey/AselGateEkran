@@ -1,35 +1,73 @@
 # AselGate Ekran
 
-AselGate iGate cihazının (ESP32-C3, APRS iGate) verilerini bir tablette ya da bilgisayarda gösteren
-Türkçe dokunmatik/masaüstü uygulaması. Telsizden duyulan APRS istasyonlarını, pusulayı, gelen
-APRS mesajlarını, depremleri ve hava durumunu tek ekranda sunar.
+AselGate iGate (ESP32-C3, APRS iGate) ya da **AllStations** (Raspberry Pi + ses kartı + telsiz)
+cihazının verilerini bir tablette ya da bilgisayarda gösteren Türkçe dokunmatik/masaüstü uygulaması.
+Telsizden duyulan APRS istasyonlarını, pusulayı, gelen APRS mesajlarını, depremleri ve hava
+durumunu tek ekranda sunar.
 
 Cihazın yazılımı, devre şeması ve web arayüzü ayrı bir depoda:
 [AselGate](https://github.com/mozbey/AselGate).
 
-> Bu proje amatör telsiz (APRS) kullanıcıları içindir. APRS-IS'e yayın yapmak için geçerli bir
-> amatör telsiz lisansı ve çağrı işareti gerekir.
+> Bu proje amatör telsiz (APRS) kullanıcıları içindir. APRS-IS'e ya da telsizden (RF) yayın
+> yapmak için geçerli bir amatör telsiz belgesi ve çağrı işareti gerekir.
+
+## İndirme
+
+Hazır kurulum paketleri [**Sürümler (Releases)**](https://github.com/mozbey/AselGateEkran/releases/latest)
+sayfasındadır. Python ya da başka bir şey kurmanız gerekmez.
+
+| Paket | Açıklama |
+|---|---|
+| `AselGateEkran-windows.zip` | Windows için hazır program |
+| `aselgate-ekran-linux.zip` | Linux kurulum paketi (32 bit, antiX/Debian/Ubuntu) |
+| `SHA256SUMS.txt` | Paketlerin doğrulama özetleri |
+
+## Lisans (açık kaynak değildir)
+
+Uygulama **ücretsiz kullanılabilir, ancak açık kaynak değildir**: kaynak kodu yayımlanmamıştır.
+İndirip kurabilir, istediğiniz kadar cihazda kullanabilirsiniz. Başkalarına tanıtırken ya da
+dağıtırken **adı belirtmeniz** gerekir:
+
+> AselGate Ekran - Murat ÖZ (TA2BI) - https://github.com/mozbey/AselGateEkran
+
+Paketleri değiştirmeden ve `LICENSE` dosyasıyla birlikte ücretsiz paylaşabilirsiniz. Satmak,
+değiştirmek, tersine mühendislik yapmak ve kaynak kodu yayımlamak yasaktır. Tam metin: [LICENSE](LICENSE).
 
 ## Özellikler
 
 - **Pusula ekranı:** Duyulan istasyonları yön ve mesafeye göre gösterir. Mesafe halkaları, derece
   cetveli, seçili istasyona ibre. Kadran 15 dakikada bir kendi etrafında döner (açılışta bir kez).
 - **İstasyonlar:** Duyulan çağrı işaretleri, son duyulma zamanı, kaç kez duyulduğu, doğrudan mı
-  yoksa hangi digipeater ile geldiği.
-- **MESAJLAR:** Size gelen APRS mesajlarını saklar ve yanıtlanabilir. Mesaj gönderme (67 karakter).
-  Mesajlar bir kez alınır, tekrar eden kopyalar ekrana düşmez.
-- **MIC-E durum seçici:** Kapalı (normal konum) ve Mic-E'nin 8 durumundan birini AselGate üzerinden
-  APRS-IS'e gönderir. **ACİL DURUM** seçilirse önce onay sorulur.
-- **BEACON TX:** Konum işaretçisini hemen gönderir.
+  yoksa hangi digipeater ile geldiği. Her satırdaki ✉ düğmesi o istasyona mesaj sayfasını açar.
+- **MESAJLAR:** Size gelen APRS mesajlarını saklar ve yanıtlanabilir. Mesaj gönderme (67 karakter),
+  hazır mesajlar, giden mesajların durumu (✓✓ İletildi). Mesajlar bir kez alınır, tekrar eden
+  kopyalar ekrana düşmez.
+- **MIC-E durum seçici:** Kapalı (normal konum) ve Mic-E'nin 8 durumundan birini gönderir.
+  **ACİL DURUM** seçilirse önce onay sorulur.
+- **KONUM AT:** Konumu hemen gönderir.
+- **KAPSAMA:** Kutupsal kapsama grafiği ve özet tablosu (AllStations'ta son 24 saat).
 - **DEPREM:** Deprem paketlerini YM2UDM relay istasyonundan (RF) ya da Kandilli'nin resmi
   sitesinden (internet) okur. Yeni deprem için tam ekran uyarı verir; aynı deprem bir daha uyarmaz.
 - **Hava durumu, GPS, pil ve sistem sağlığı** göstergeleri.
-- **AselGate bağlantısı:** AselGate'in IP adresini girme, otomatik bulma ve AselGate'in kendi
-  Wi-Fi ağına doğrudan bağlanma. Tablet IP'si de burada gösterilir.
+- **Cihaz bağlantısı:** Adres yazmadan bulma, elle adres girme ve AselGate'in kendi Wi-Fi ağına
+  doğrudan bağlanma. Tablet IP'si de burada gösterilir.
+
+### AllStations desteği
+
+Adres `192.168.1.164:8088` ya da `allstations.local:8088` gibi 8088 portlu ise cihaz bir
+**AllStations**'tır (Raspberry Pi + ses kartı + telsiz): ekranın sol üstünde "AllStations" yazar;
+mesajlar, konum ve MIC-E durumları (ACİL DURUM dahil) telsizden (RF) yayınlanır. Ek olarak:
+
+- **Balon ve ISS duyuruları:** Yeni bir radyosonde balonu alınınca ve ISS dijitalerinden paket
+  duyulunca ekranda kart çıkar.
+- **Adres yazmadan bulma:** AllStations ağa UDP ile kendi adresini yayınlar; tablet bunu dinler ve
+  kayıtlı cihaz 15 sn yanıt vermiyorsa AllStations'a kendiliğinden bağlanır (DHCP adresi değişse
+  de). **OTOMATİK BUL** önce bu yayını bekler, sonra ağ adlarını ve ağ taramasını (80 ve 8088
+  portları) dener. Tablet ve AllStations aynı Wi-Fi ağında olmalıdır.
 
 ## Ekran görüntüleri
 
-**Pusula:** Duyulan istasyonlar yön ve mesafeye göre gösterilir. Üstteki çubukta AselGate
+**Pusula:** Duyulan istasyonlar yön ve mesafeye göre gösterilir. Üstteki çubukta cihaz
 durumu, uydu sayısı, pil ve ses düğmeleri, ortada son duyulan istasyon ve hava durumu yer alır.
 
 ![Pusula ekranı](ekran-goruntuleri/pusula.png)
@@ -49,9 +87,9 @@ Yeni deprem geldiğinde "YENİ" etiketi çıkar.
 
 ## Gereksinimler
 
-- **AselGate donanımı:** ESP32-C3 tabanlı iGate ve firmware (sürüm 1.11.2). Kurulum ve firmware
-  dosyaları [AselGate deposunda](https://github.com/mozbey/AselGate).
-- **Uygulama:** Hazır program, Python gerekmez. Windows ve Linux için ayrı paketler (aşağıya bakın).
+- **Cihaz:** ESP32-C3 tabanlı AselGate iGate (firmware 1.11.2 ve üzeri; kurulum ve firmware
+  dosyaları [AselGate deposunda](https://github.com/mozbey/AselGate)) **ya da** AllStations.
+- **Uygulama:** Hazır program, Python gerekmez. Windows ve Linux için ayrı paketler.
 
 ## Kurulum
 
@@ -71,25 +109,23 @@ bu özellikler devre dışı kalır. Diğer özellikler çalışır.
 
 ## İlk ayar
 
-Uygulama ilk açılışta AselGate'in adresini ister. Varsayılan `192.168.1.163`, sizin ağınızda farklı
-olabilir. **AselGate bağlantısı** ekranından adresi değiştirin ya da **OTOMATİK BUL** ile arayın.
-Ayarlar `~/.config/aselgate-ekran.json` dosyasında tutulur (Windows'ta `C:\Users\<kullanıcı>\.config\`).
+Uygulama ilk açılışta cihazın adresini ister. AllStations ya da AselGate aynı ağdaysa **OTOMATİK
+BUL** adresi kendisi bulur; elle girmek için **ADRESİ DEĞİŞTİR**'i kullanın (varsayılan
+`192.168.1.163`). Ayarlar `~/.config/aselgate-ekran.json` dosyasında tutulur (Windows'ta
+`C:\Users\<kullanıcı>\.config\`).
 
 ## Dikkat edilecekler
 
-- **Acil durum ve Mic-E yayını:** MIC-E ACİL DURUM, AselGate üzerinden APRS-IS'e (internet) gider ve
-  kaldırılana kadar 2 dakikada bir yinelenir. Yanlışlıkla açmamak için onay ekranı vardır. Kapatmak
-  için MIC-E seçicisinde "Kapalı" seçilmelidir.
-- **Telsiz ve yayın:** AselGate'te telsiz vericisi yoktur. Konum ve mesajlar telsizden değil
-  APRS-IS (internet) üzerinden gider. Yayın yapmadan önce kendi çağrı işaretinizi ve lisans
-  kurallarınızı kontrol edin.
-- **Parolalar:** APRS-IS passcode'u, AselGate web arayüz şifresi ve Telegram token'ı gizli tutulmalıdır.
-  Bu depoda gerçek şifre ya da token bulunmaz. Ayar dosyasını (`aselgate-ekran.json`) ya da
-  AselGate ayarlarını paylaşırken bu bilgileri çıkarın.
-- **Ağ adresi değişebilir:** Tablet ve AselGate DHCP ile IP değiştirebilir. Modemde sabit IP
-  (DHCP rezervasyonu) tanımlamanız önerilir.
-- **OTA güncelleme:** AselGate firmware'i ağ üzerinden (OTA) güncellenebilir. Web arayüz şifresi
-  tanımlıysa OTA da aynı şifreyi ister. Şifre tanımlamadan OTA açık bir ağda risklidir.
+- **Acil durum ve Mic-E yayını:** MIC-E ACİL DURUM, AselGate'te APRS-IS'e (internet), AllStations'ta
+  telsizden (RF) gider ve kaldırılana kadar 2 dakikada bir yinelenir. Yanlışlıkla açmamak için onay
+  ekranı vardır. Kapatmak için MIC-E seçicisinde "Kapalı" seçilmelidir.
+- **Telsiz ve yayın:** AselGate'te telsiz vericisi yoktur, mesaj ve konum APRS-IS (internet)
+  üzerinden gider. AllStations'ta ise telsizden yayın yapılır. Yayın yapmadan önce kendi çağrı
+  işaretinizi ve lisans kurallarınızı kontrol edin.
+- **Parolalar:** APRS-IS passcode'u, cihaz web arayüz şifresi ve Telegram token'ı gizli tutulmalıdır.
+  Ayar dosyasını (`aselgate-ekran.json`) paylaşırken bu bilgileri çıkarın.
+- **Ağ adresi değişebilir:** Tablet ve cihaz DHCP ile IP değiştirebilir; AllStations'ta tablet adresi
+  kendisi takip eder. AselGate için modemde sabit IP (DHCP rezervasyonu) önerilir.
 - **Kişisel metinler:** Açılış ekranında bir çağrı işareti ve web adresi yazar.
 - **Donanım:** Uygulama dokunmatik ekran için tasarlandı, fare ile de kullanılabilir.
 
@@ -97,11 +133,9 @@ Ayarlar `~/.config/aselgate-ekran.json` dosyasında tutulur (Windows'ta `C:\User
 
 | Dosya | Açıklama |
 |---|---|
-| `aselgate-ekran` | Uygulama (derlenmiş Linux programı, 32 bit) |
+| `LICENSE` | Kullanım lisansı (açık kaynak değil, ücretsiz kullanım, isim belirterek) |
 | `aselgate-ekran.svg` | Uygulama simgesi |
 | `install.sh` / `uninstall.sh` | Linux kurulum ve kaldırma |
-| `AselGateEkran-windows.zip` | Windows için hazır program |
-| `aselgate-ekran-linux.zip` | Linux kurulum paketi |
 
 Uygulamanın kaynak kodu bu depoda yer almaz; derlenmiş paketler sürüm sayfasında verilir.
 
@@ -109,11 +143,12 @@ Uygulamanın kaynak kodu bu depoda yer almaz; derlenmiş paketler sürüm sayfas
 
 - **Uygulama açılmıyor (Linux):** Program 32 bit derlendiği için 64 bit sistemde
   `sudo apt install libc6-i386` çalıştırın.
-- **"Yanıt yok" görünüyor:** AselGate adresinin doğru olduğunu ve AselGate'in açık olduğunu kontrol edin
-  (tarayıcıdan `http://<adres>/` açılmalı).
+- **"Yanıt yok" görünüyor:** Cihazın açık ve tabletle aynı Wi-Fi ağında olduğunu kontrol edin;
+  **OTOMATİK BUL**'a dokunun (tarayıcıdan `http://<adres>/` ya da AllStations için
+  `http://<adres>:8088/api/status` açılmalı).
 - **Pencere kapanmıyor (Linux):** Uygulama pencere yöneticisi dışı bir pencere kullanır. Klavyede
   **Esc** tuşu uygulamayı kapatır.
 
-## Lisans
+## Telif
 
-Lisans henüz belirlenmedi.
+© 2026 Murat ÖZ (TA2BI). Tüm hakları saklıdır. Kullanım koşulları için [LICENSE](LICENSE).

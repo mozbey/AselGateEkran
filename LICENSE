@@ -1,0 +1,123 @@
+AselGate Ekran - Kullanim Lisansi / Usage License
+Surum / Version 1.0, 2026
+
+Telif hakkı / Copyright (c) 2026 Murat ÖZ (TA2BI). Tüm hakları saklıdır. / All rights reserved.
+
+Bu bir ACIK KAYNAK lisansi DEGILDIR. / This is NOT an open source license.
+Yazilimin kaynak kodu yayimlanmamistir ve bu lisansla verilmez. / The source code is not
+published and is not granted under this license.
+
+-------------------------------------------------------------------------------
+TURKCE (baglayici metin / binding text)
+-------------------------------------------------------------------------------
+
+"Yazilim": AselGate Ekran uygulamasinin bu depodaki Surumler (Releases) sayfasinda ve
+kurulum paketlerinde (AselGateEkran-windows.zip, aselgate-ekran-linux.zip) dagitilan
+derlenmis (calistirilabilir) hali ve beraberindeki belgelerdir.
+"Yazar": Murat ÖZ (TA2BI).
+
+1. KULLANIM IZNI
+   Yazar size, Yazilimi indirme, kurma ve kullanma konusunda ucretsiz, munhasir olmayan,
+   devredilemez bir izin verir. Kisisel, amator telsiz, egitim, dernek ve kulup kullanimi
+   serbesttir; kullanim sayisi ve cihaz sayisi sinirli degildir.
+
+2. ISIM BELIRTME (ATIF)
+   Yazilimi baskalarina gosterirken, tanitirken, yayinlarken ya da dagitirken Yazarin adi
+   ve uygulamanin adi acikca belirtilmelidir:
+       "AselGate Ekran - Murat ÖZ (TA2BI)  https://github.com/mozbey/AselGateEkran"
+   Uygulamanin acilis ekranindaki ve bu lisanstaki yazar bilgileri silinemez ya da
+   degistirilemez.
+
+3. DEGISTIRILMEMIS DAGITIM
+   Kurulum paketlerini, hicbir dosyasini degistirmeden, bu LICENSE dosyasiyla birlikte ve
+   Madde 2'deki atifla, ucretsiz olarak baskalarina verebilir ya da yukleyebilirsiniz.
+
+4. YASAKLAR
+   Yazarin onceden yazili izni olmadan:
+   a) Yazilimi ya da paketlerini satamaz, kiralayamaz, ucret karsiligi dagitamaz ya da
+      ticari bir urunun/hizmetin parcasi yapamazsiniz;
+   b) Yazilimi degistiremez, uyarlayamaz, turev eser uretemez, birlestiremez;
+   c) Tersine muhendislik yapamaz, kaynak kodunu cikarmaya, derlenmis kodu cozmeye ya da
+      parcalarina ayirmaya calisamazsiniz (yasalarin bu yasagi gecersiz kildigi olcude
+      haric);
+   d) Yazar bilgilerini, atif ve lisans metnini kaldiramaz ya da gizleyemezsiniz;
+   e) Yazilimin kaynak kodunu ya da turevlerini yayimlayamazsiniz;
+   f) Yazarin adini ya da cagri isaretini, onay ya da destek varmis gibi kullanamazsiniz.
+
+5. MULKIYET
+   Yazilim size satilmaz, kullanim izni verilir. Yazilimin ve kaynak kodunun tum haklari
+   Yazara aittir. Bu lisansta acikca verilmeyen tum haklar saklidir.
+
+6. SORUMLULUK REDDI
+   Yazilim "OLDUGU GIBI" verilir; acik ya da zimni hicbir garanti verilmez. Yazar, Yazilimin
+   kullanimindan dogan hicbir zarardan (veri kaybi, yanlis uyari, cihaz arizasi dahil)
+   sorumlu degildir. Yazilim bir guvenlik ya da can guvenligi sistemi degildir; deprem ve
+   benzeri uyarilara tek basina guvenmeyin.
+
+7. AMATOR TELSIZ SORUMLULUGU
+   Yazilim, telsizden (RF) ya da APRS-IS uzerinden mesaj, konum ve durum (Mic-E, ACIL DURUM
+   dahil) gonderebilir. Yayinlarin yasal sorumlulugu kullaniciya aittir: gecerli bir amator
+   telsiz belgeniz ve cagri isaretiniz olmali, yayinlar ilgili mevzuata uymalidir.
+
+8. SONA ERME
+   Bu lisansin sartlarini ihlal ederseniz izniniz kendiliginden sona erer; Yazilimi
+   kullanmayi birakmali ve kopyalarini silmelisiniz.
+
+9. UYGULANACAK HUKUK
+   Bu lisans Turkiye Cumhuriyeti hukukuna tabidir.
+
+10. IZIN ICIN
+    Bu lisansin yasakladigi bir kullanim icin: https://github.com/mozbey/AselGateEkran
+    adresinden (Issues) Yazara ulasin.
+
+-------------------------------------------------------------------------------
+ENGLISH (courtesy translation; the Turkish text prevails)
+-------------------------------------------------------------------------------
+
+"Software": the compiled (executable) AselGate Ekran application and accompanying
+documents, as distributed on this repository's Releases page and in the installation
+packages (AselGateEkran-windows.zip, aselgate-ekran-linux.zip).
+"Author": Murat ÖZ (TA2BI).
+
+1. PERMISSION TO USE. The Author grants you a free, non-exclusive, non-transferable
+   permission to download, install and use the Software. Personal, amateur radio,
+   educational, club and association use is free, on any number of devices.
+
+2. ATTRIBUTION. When you show, present, publish or redistribute the Software you must
+   state the Author's name and the application name clearly:
+       "AselGate Ekran - Murat ÖZ (TA2BI)  https://github.com/mozbey/AselGateEkran"
+   The author notices in the application's start screen and in this license must not be
+   removed or altered.
+
+3. UNMODIFIED REDISTRIBUTION. You may pass the installation packages on to others free of
+   charge, without changing any file, together with this LICENSE file and the attribution
+   of Section 2.
+
+4. RESTRICTIONS. Without the Author's prior written permission you may not: (a) sell, rent,
+   distribute for a fee, or bundle the Software into a commercial product or service;
+   (b) modify, adapt, merge or create derivative works; (c) reverse engineer, decompile or
+   disassemble the Software or try to extract its source code (except to the extent that
+   applicable law forbids this restriction); (d) remove or hide the author notices,
+   attribution or this license; (e) publish the source code or derivatives; (f) use the
+   Author's name or call sign to imply endorsement.
+
+5. OWNERSHIP. The Software is licensed, not sold. All rights not expressly granted here are
+   reserved by the Author.
+
+6. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. The Author is
+   not liable for any damage arising from its use (including data loss, wrong alerts or
+   device failure). It is not a safety-critical system; do not rely on it alone for
+   earthquake or other warnings.
+
+7. AMATEUR RADIO RESPONSIBILITY. The Software can send messages, positions and status
+   (including Mic-E and EMERGENCY) over radio (RF) or APRS-IS. You are legally responsible for
+   what is transmitted: you need a valid amateur radio licence and call sign and must follow
+   the applicable regulations.
+
+8. TERMINATION. Your permission ends automatically if you breach this license; you must stop
+   using the Software and delete your copies.
+
+9. GOVERNING LAW. The laws of the Republic of Turkiye apply.
+
+10. PERMISSION REQUESTS. For a use this license prohibits, contact the Author through
+    https://github.com/mozbey/AselGateEkran (Issues).

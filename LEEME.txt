@@ -21,3 +21,6 @@ Notlar:
 - Dokunmatik ekran, GPS ve xrandr ile ilgili ozellikler Linux'a ozgudur; bunlar
   yoksa uygulama yine calisir, yalnizca o ozellikler devre disi kalir.
 - Ayarlar ~/.config/aselgate-ekran.json dosyasindadir.
+
+Lisans: Ucretsiz kullanim, acik kaynak degil, yazar adi belirtilerek (LICENSE dosyasina bakin).
+AselGate Ekran - Murat OZ (TA2BI) - https://github.com/mozbey/AselGateEkran
