@@ -11,7 +11,25 @@ Cihazın yazılımı, devre şeması ve web arayüzü ayrı bir depoda:
 > Bu proje amatör telsiz (APRS) kullanıcıları içindir. APRS-IS'e ya da telsizden (RF) yayın
 > yapmak için geçerli bir amatör telsiz belgesi ve çağrı işareti gerekir.
 
-## Son sürüm: 1.2.0 — yenilikler
+## Son sürüm: 1.3.0 — yenilikler
+
+- **Bülten sayfası (MESAJLAR > ▤ BÜLTEN):** Duyulan BLN bültenleri listede saklanır (son 200; 30 günden eskisi
+  atılır). Satıra dokununca bülten tam ekran açılır; **✓ HEPSİ OKUNDU** ile okunmamışlar temizlenir.
+- **ATLAS yayını (aprs.world):** MESAJLAR > ATLAS'tan yayın açılır (`OPEN <bölge>`, konum otomatik gider).
+  Yayın boyunca her **5 dakikada bir otomatik `LOG ALL`** gider; **■ YAYINI BİTİR**'e basılmadıkça süre dolmadan
+  `LEFT` ile kalan süre sorulur, ~5 dk kala **otomatik `MORE`** gönderilir (ATLAS: her MORE +30 dk, en çok 3 kez).
+  Yayın sırasında uygulama yeniden başlarsa durum geri yüklenir.
+- **Yayın kayıtları (◎ QSO):** ATLAS'ın CALLED / OK / LOGGED / OPEN / END cevapları listelenir (son 500).
+  **⇪ AKTAR** ile CSV ve ADIF (`.adi`) olarak dışa aktarılır (USB belleğe de yazar).
+- **Telefona bildirim:** ACİL DURUM, ATLAS çağrıları ve yeni bültenler [ntfy](https://ntfy.sh) ya da Telegram ile
+  telefona gönderilebilir (ayar dosyasında `ntfy_url` veya `tg_token` + `tg_chat`).
+- **Android uygulaması (sade istemci):** `AselGateEkran-1.3.0.apk` (aşağıya bakın).
+- **⚠ HATA rozeti** ve kalıcı hata günlüğü; ayar dosyası yalnızca sahibine açık; uzun süre açık kalmaya karşı
+  istasyon tablosu sınırı.
+- Hata düzeltmeleri: çizim hatasında olay döngüsünün durması, kaydırma durumunun sürekli büyümesi, LAN taramasında
+  şifrenin ağdaki cihazlara gitmesi, yarım yazılan ayar dosyası, GPS okuyucunun takılması ve diğerleri.
+
+## Sürüm 1.2.0 — yenilikler
 
 - **Telsizden yayın (AselGate firmware 1.16+):** Ekrandan gönderilen mesaj, konum ve ACİL DURUM
   AselGate üzerinden APRS-IS'e ve telsize (RF) gider. Üst çubukta **TX** rozeti (kuyrukta paket
@@ -41,11 +59,32 @@ sayfasındadır. Python ya da başka bir şey kurmanız gerekmez.
 
 | Paket | Açıklama |
 |---|---|
-| `AselGateEkran-Kurulum-1.2.0.exe` | **Windows kurulum programı** (64 bit, önerilen) |
+| `AselGateEkran-Kurulum-1.3.0.exe` | **Windows kurulum programı** (64 bit, önerilen) |
 | `AselGateEkran-windows.zip` | Windows, kurulumsuz (zip'i açıp çalıştırın) |
-| `aselgate-ekran_1.2.0_i386.deb` | **Linux kurulum paketi** (Debian/Ubuntu/antiX, x86, 32 bit) |
+| `aselgate-ekran_1.3.0_i386.deb` | **Linux kurulum paketi** (Debian/Ubuntu/antiX, x86, 32 bit) |
 | `aselgate-ekran-linux.zip` | Linux, diğer dağıtımlar (`install.sh` ile) |
+| `AselGateEkran-1.3.0.apk` | **Android** (5.0+) — sade istemci, aşağıya bakın |
 | `SHA256SUMS.txt` | Paketlerin doğrulama özetleri |
+
+### Android uygulaması
+
+Tablet/PC uygulaması Python/Tkinter ile yazılmıştır ve Android'de çalışmaz. Bu yüzden Android sürümü, aynı
+AselGate / AllStations HTTP arayüzüne bağlanan **sade bir istemcidir** (WebView tabanlı). İçeriği: PUSULA (son duyulan
+istasyon), LİSTE (istasyona dokununca pusulada sabitlenir), MESAJLAR (gelen/giden, mesaj gönderme, bültenler),
+ATLAS (yayın aç/bitir, otomatik LOG ALL ve MORE, yayın kayıtları, CSV paylaşımı) ve AYARLAR (adres, kullanıcı adı/şifre).
+
+- **Kurulum:** `AselGateEkran-1.3.0.apk` dosyasını telefona indirip açın; "bilinmeyen kaynaklardan yükleme"ye izin
+  vermeniz gerekir. Telefon, AselGate/AllStations ile **aynı Wi-Fi ağında** olmalıdır; AYARLAR'dan adresi girin
+  (AllStations için örn. `192.168.1.164:8088`).
+- **Eksikleri:** harita/kapsama sayfaları, deprem-balon-ISS-ACİL uyarıları, sesler, ntfy/Telegram bildirimi ve
+  cihaz otomatik bulma yoktur; ATLAS zamanlayıcıları yalnızca uygulama ekranda açıkken çalışır (Android arka planda
+  durdurabilir). Pusula kuzey yukarıdır.
+- Uygulama imzalıdır (kendi imzamız); Play Protect "tanınmayan uygulama" uyarısı verebilir.
+
+![Android pusula](ekran-goruntuleri/android-pusula.png)
+![Android liste](ekran-goruntuleri/android-liste.png)
+
+> Android görüntüleri, arayüzün gerçek AllStations verisiyle masaüstü tarayıcıda çalıştırılmış halidir.
 
 ## Lisans (Apache-2.0)
 
@@ -67,6 +106,8 @@ kodu bu depoda yayımlanmamıştır.
   kopyalar ekrana düşmez. **OKUDUM** onay (ack) gönderir.
 - **⚠ ACİL:** Onaydan sonra ACİL DURUM yayını başlatır.
 - **KONUM AT:** Konumu hemen gönderir.
+- **BÜLTEN:** Duyulan BLN bültenlerini saklar, tam ekran gösterir.
+- **ATLAS:** aprs.world yayın açma/bitirme, otomatik LOG ALL ve MORE, yayın kayıtları (CSV/ADIF dışa aktarma).
 - **KAPSAMA:** Kutupsal kapsama grafiği ve özet tablosu (AllStations'ta son 24 saat).
 - **DEPREM:** Deprem paketlerini YM2UDM relay istasyonundan (RF) ya da Kandilli'nin resmi
   sitesinden (internet) okur. Yeni deprem için tam ekran uyarı verir; aynı deprem bir daha uyarmaz.
@@ -91,16 +132,36 @@ mesajlar, konum ve ACİL DURUM telsizden (RF) yayınlanır. Ek olarak:
 ## Ekran görüntüleri
 
 **Pusula:** Duyulan istasyonlar yön ve mesafeye göre gösterilir. Üstteki çubukta cihaz
-durumu, uydu sayısı, pil ve ses düğmeleri, ortada son duyulan istasyon ve hava durumu yer alır.
-Görüntüde son duyulan istasyon YM2KDZ'dir.
+durumu, pil ve ses düğmeleri, ortada seçili/son duyulan istasyon ve hava durumu yer alır.
+Görüntüde istasyon YM2KDZ'dir.
 
 ![Pusula ekranı](ekran-goruntuleri/pusula.png)
 
 **İstasyon listesi:** Duyulan çağrı işaretleri, mesafe, yön, kaç kez duyulduğu ve hangi digipeater
-üzerinden geldiği (son yol sütunu). Her satırdaki ✉ düğmesi o istasyona mesaj sayfasını açar;
-üst çubuktaki **TX** rozeti telsizden yayının açık olduğunu gösterir.
+üzerinden geldiği (son yol sütunu). Her satırdaki ✉ düğmesi o istasyona mesaj sayfasını açar.
 
 ![İstasyon listesi](ekran-goruntuleri/liste.png)
+
+**Mesajlar:** Gelen mesajlar, ▤ BÜLTEN (okunmamış sayısıyla), GİDEN, ACİL, KONUM AT, ATLAS ve YENİ düğmeleri.
+
+![Mesajlar](ekran-goruntuleri/mesajlar.png)
+
+**Bültenler:** Duyulan BLN bültenleri (okunmamışlar kehribar); ✓ HEPSİ OKUNDU ile temizlenir.
+
+![Bülten listesi](ekran-goruntuleri/bulten-listesi.png)
+
+Bir bültene dokununca tam ekran açılır:
+
+![Bülten tam ekran](ekran-goruntuleri/bulten-tam-ekran.png)
+
+**ATLAS yayını:** Durum şeridinde bölge, geçen süre, **kalan süre** ve bir sonraki otomatik LOG ALL; altında hazır
+komutlar. ■ YAYINI BİTİR'e basılana dek süre otomatik MORE ile uzatılır.
+
+![ATLAS yayını](ekran-goruntuleri/atlas.png)
+
+**Yayın kayıtları:** ATLAS'ın CALLED / LOGGED / OPEN cevapları; ⇪ AKTAR ile CSV/ADIF.
+
+![Yayın kayıtları](ekran-goruntuleri/yayin-kayitlari.png)
 
 **Mesaj yazma:** Hedef çağrı işareti üstte, mesaj kutusu ve 67 karakter sayacı altında, ekran
 klavyesi, HAZIR MESAJLAR ve GÖNDER düğmesi en altta.
@@ -108,11 +169,10 @@ klavyesi, HAZIR MESAJLAR ve GÖNDER düğmesi en altta.
 ![Mesaj yazma ekranı](ekran-goruntuleri/mesaj-yaz.png)
 
 **Depremler:** Kandilli ve YM2UDM RF relay'inden gelen son depremler, büyüklük, derinlik ve uzaklık.
-Yeni deprem geldiğinde "YENİ" etiketi çıkar.
 
 ![Depremler ekranı](ekran-goruntuleri/deprem.png)
 
-**Kapsama:** 10° sektör başına en uzak istasyon (mavi: doğrudan, gri: digi üzerinden) ve özet tablosu.
+**Kapsama:** 10° sektör başına en uzak istasyon ve özet tablosu.
 
 ![Kapsama ekranı](ekran-goruntuleri/kapsama.png)
 
@@ -124,8 +184,8 @@ Yeni deprem geldiğinde "YENİ" etiketi çıkar.
 
 ![Kullanıcı adı ve şifre girişi](ekran-goruntuleri/sifre-girisi.png)
 
-> Ekran görüntüleri 800x480 dokunmatik tabletten alınmıştır. Gelen mesajlar ekranı, içinde
-> başkalarının özel mesajları olduğu için buraya eklenmemiştir.
+> Ekran görüntüleri 800x480 dokunmatik tabletten alınmıştır. Mesajlar ve bülten görüntüsünde yalnızca kendi
+> test istasyonlarımızın mesajları ve herkese açık BLN bültenleri vardır.
 
 ## Gereksinimler
 
